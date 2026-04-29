@@ -26,8 +26,28 @@ projects/
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 cp .env.example .env
+```
+
+If `python -m pip install -r requirements.txt` reports `externally-managed-environment`
+after activation, your shell is not using this project's virtualenv Python. Check:
+
+```bash
+echo "$VIRTUAL_ENV"
+which python
+python -c "import sys; print(sys.executable)"
+```
+
+All three should point inside this project's `.venv` folder. If they point somewhere
+else, recreate the virtualenv from this project folder:
+
+```bash
+deactivate 2>/dev/null || true
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## Run (Interactive)
